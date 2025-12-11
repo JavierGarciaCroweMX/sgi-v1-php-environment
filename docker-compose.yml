@@ -1,0 +1,88 @@
+version: '3.8'
+
+services:
+  mysql:
+    image: mysql:8.1.0
+    container_name: mysql810
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: mydb
+      MYSQL_USER: user
+      MYSQL_PASSWORD: userpass
+    ports:
+      - "3307:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./MySQL/scripts:/scripts
+    networks:
+      - local_network
+
+  web:
+    build: .
+    container_name: php74-apache
+    ports:
+      - "8082:80"
+    volumes:
+      - ./:/var/www/html
+    networks:
+      - local_network
+
+  metabase:
+    image: metabase/metabase:latest
+    container_name: metabase
+    restart: always
+    ports:
+      - "3000:3000"
+    volumes:
+      - metabase_data:/metabase-data
+    networks:
+      - local_network
+    depends_on:
+      - mysql
+
+volumes:
+  mysql_data:
+  metabase_data:
+
+networks:
+  local_network:
+
+
+
+
+# version: '3.8'
+
+# services:
+#   mysql:
+#     image: mysql:8.1.0
+#     container_name: mysql810
+#     restart: always
+#     environment:
+#       MYSQL_ROOT_PASSWORD: root
+#       MYSQL_DATABASE: mydb
+#       MYSQL_USER: user
+#       MYSQL_PASSWORD: userpass
+#     ports:
+#       - "3307:3306"
+#     volumes:
+#       - mysql_data:/var/lib/mysql
+#       - ./MySQL/scripts:/scripts
+#     networks:
+#       - local_network
+
+#   web:
+#     build: .
+#     container_name: php74-apache
+#     ports:
+#       - "8082:80"
+#     volumes:
+#       - ./:/var/www/html
+#     networks:
+#       - local_network
+
+# volumes:
+#   mysql_data:
+
+# networks:
+#   local_network:
